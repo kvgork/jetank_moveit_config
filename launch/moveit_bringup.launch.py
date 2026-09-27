@@ -12,7 +12,8 @@ launch files (``demo.launch.py``, ``jetank_ros_main/launch/unified.launch.py``)
 include this file instead of re-declaring the configuration.
 
 Assumes the caller has already started a ``robot_state_publisher`` and
-broadcast any virtual joint TF (``world`` -> ``base_footprint``).
+broadcast the virtual joint TF (``odom`` -> ``base_footprint``: robot_controller
+on hardware, diff_drive_controller in sim, a static publisher in demo.launch.py).
 """
 
 import os
