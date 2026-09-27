@@ -67,12 +67,13 @@ def generate_launch_description():
         }],
     )
 
-    # Static TF: world -> base_footprint (virtual joint of the arm group).
+    # Static TF: odom -> base_footprint (virtual joint of the arm group; demo
+    # mode has no robot_controller/odometry, so a static stand-in is correct).
     static_tf = Node(
         package='tf2_ros',
         executable='static_transform_publisher',
         name='virtual_joint_broadcaster',
-        arguments=['0', '0', '0', '0', '0', '0', 'world', 'base_footprint'],
+        arguments=['0', '0', '0', '0', '0', '0', 'odom', 'base_footprint'],
         parameters=[{'use_sim_time': use_sim_time}],
     )
 

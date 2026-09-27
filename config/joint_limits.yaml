@@ -1,6 +1,12 @@
 # Joint limits for MoveIt2 motion planning
 # These limits supplement the URDF joint limits
 # More conservative values for safe motion planning
+#
+# Only the 'arm' planning group's actuated joints (S1/S2/S3) plus the
+# gripper belong here -- see jetank.srdf's 'arm' group (chain
+# base_link->S4_link). S5_joint used to have an entry here too, but S5 is a
+# torque-held hardware joint outside the 'arm' group and outside MoveIt
+# planning entirely, so that limit was never consulted by anything.
 
 joint_limits:
   S1_joint:
@@ -22,13 +28,6 @@ joint_limits:
     max_velocity: 1.0
     has_acceleration_limits: true
     max_acceleration: 2.0
-    has_jerk_limits: false
-
-  S5_joint:
-    has_velocity_limits: true
-    max_velocity: 1.5  # Wrist can move faster
-    has_acceleration_limits: true
-    max_acceleration: 3.0
     has_jerk_limits: false
 
   gripper_left_joint:

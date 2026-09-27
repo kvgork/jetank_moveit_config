@@ -2,9 +2,11 @@
 
 MoveIt 2 configuration for the JeTank 4‑DOF arm.
 
-- **Planning group:** `arm` — chain `base_link → S5_link`, joints
-  `S1_joint, S2_joint, S3_joint, S5_joint` (S4 is fixed; servo 4 drives the
-  gripper). SRDF: `config/jetank.srdf`.
+- **Planning group:** `arm` — chain `base_link → S4_link`, joints
+  `S1_joint, S2_joint, S3_joint` (S4 is fixed; servo 4 drives the gripper).
+  S5 is a torque-held wrist joint kept outside the group entirely (not
+  just unplanned -- MoveIt has no notion of S5_link at all). SRDF:
+  `config/jetank.srdf`.
 - **Execution:** `move_group` plans and executes via
   `/arm_controller/follow_joint_trajectory` (a `FollowJointTrajectory` action).
   Controllers come from Gazebo's `ign_ros2_control` (sim) or the real hardware
@@ -69,10 +71,11 @@ The robot description is **not** owned here — it is built from `jetank_descrip
 
 | Group | Definition | Named states |
 |---|---|---|
-| `arm` | kinematic chain `base_link` → `S5_link` (joints `S1_joint, S2_joint, S3_joint, S5_joint`) | `home`, `ready`, `vertical`, `grasp_pre`, `grasp_reach` |
+| `arm` | kinematic chain `base_link` → `S4_link` (joints `S1_joint, S2_joint, S3_joint`) | `home`, `ready`, `vertical`, `grasp_pre`, `grasp_reach` |
 | `gripper` | `gripper_left_joint` (`gripper_right_joint` is a mimic) | `open`, `closed`, `half_open` |
 
-End effector `gripper_ee`: parent link `S5_link`, group `gripper`. Virtual joint `virtual_joint` (fixed) attaches `base_footprint` to `world`.
+End effector `gripper_ee`: parent link `S4_link`, parent group `arm`, group `gripper`.
+Virtual joint `virtual_joint` (fixed) attaches `base_footprint` to `odom`.
 
 ### Nodes launched
 

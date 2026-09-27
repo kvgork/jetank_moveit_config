@@ -12,7 +12,8 @@ launch files (``demo.launch.py``, ``jetank_ros_main/launch/unified.launch.py``)
 include this file instead of re-declaring the configuration.
 
 Assumes the caller has already started a ``robot_state_publisher`` and
-broadcast any virtual joint TF (``world`` -> ``base_footprint``).
+broadcast the virtual joint TF (``odom`` -> ``base_footprint``: robot_controller
+on hardware, diff_drive_controller in sim, a static publisher in demo.launch.py).
 """
 
 import os
@@ -117,13 +118,19 @@ def launch_setup(context, *args, **kwargs):
         'arm_controller': os.path.join(motor_config, 'arm_controller.yaml'),
         'gripper_controller': os.path.join(motor_config, 'gripper_controller.yaml'),
     }
+    # --controller-manager-timeout: without it the spawner blocks forever on
+    # the controller_manager service wait, so if /controller_manager never
+    # comes up (e.g. wrong launch combination) the spawner process is left
+    # idling indefinitely instead of failing visibly. jetank_simulation's
+    # gazebo.launch.py uses the same flag for the same reason.
     spawners = [
         Node(
             package='controller_manager',
             executable='spawner',
             name=f'{controller}_spawner',
             arguments=(
-                [controller, '--controller-manager', '/controller_manager']
+                [controller, '--controller-manager', '/controller_manager',
+                 '--controller-manager-timeout', '30']
                 + (['--param-file', controller_param_files[controller]]
                    if controller in controller_param_files else [])
             ),
