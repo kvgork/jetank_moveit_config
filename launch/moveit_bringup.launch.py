@@ -202,11 +202,25 @@ def launch_setup(context, *args, **kwargs):
         condition=IfCondition(use_rviz),
     )
 
+    # Real servos only: on controller_manager 2.54 a hardware read() ERROR does
+    # not deactivate the controllers, so this supervisor turns the plugin's
+    # latched /servo_bus/fault into an e-stop request and deactivates them.
+    supervisor = []
+    if hardware == 'serial':
+        supervisor = [Node(
+            package='jetank_motor_control',
+            executable='servo_bus_supervisor',
+            name='servo_bus_supervisor',
+            output='screen',
+            parameters=[{'use_sim_time': use_sim_time}],
+        )]
+
     return [
         ros2_control_node,
         *spawners,
         move_group_node,
         rviz_node,
+        *supervisor,
     ]
 
 
