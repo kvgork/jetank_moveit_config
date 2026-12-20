@@ -74,7 +74,7 @@
 
   <!-- Gripper poses -->
   <group_state name="open" group="gripper">
-    <joint name="gripper_left_joint" value="0.04"/>  <!-- fully open -->
+    <joint name="gripper_left_joint" value="0.035"/>  <!-- open, short of the 0.04 end stop (stall there suspected of browning out the servo rail) -->
   </group_state>
 
   <group_state name="closed" group="gripper">
